@@ -1,5 +1,5 @@
 import minifyHTML from '@lit-labs/rollup-plugin-minify-html-literals';
-import { defineConfig } from 'vitepress';
+import { defineConfig, type Plugin } from 'vitepress';
 import pkg from '../../package.json' with { type: 'json' };
 
 export default defineConfig({
@@ -36,7 +36,7 @@ export default defineConfig({
     define: {
       __PKG_VERSION__: JSON.stringify(pkg.version),
     },
-    plugins: [minifyHTML()],
+    plugins: [minifyHTML() as Plugin],
   },
   vue: {
     template: {
