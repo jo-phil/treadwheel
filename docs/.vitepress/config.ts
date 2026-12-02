@@ -33,6 +33,9 @@ export default defineConfig({
     externalLinkIcon: true,
   },
   vite: {
+    define: {
+      __PKG_VERSION__: JSON.stringify(pkg.version),
+    },
     plugins: [minifyHTML()],
   },
   vue: {

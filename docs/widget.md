@@ -2,10 +2,6 @@
 outline: [2, 3]
 ---
 
-<script setup>
-import pkg from '../package.json';
-</script>
-
 # Widget
 
 Treadwheel provides a Web Component that adds an interactive widget to your
@@ -23,7 +19,7 @@ import 'treadwheel/widget';
 Alternatively, use a script tag to load it from a CDN:
 
 ```html-vue
-<script type="module" src="https://cdn.jsdelivr.net/npm/treadwheel@{{pkg.version}}/dist/treadwheel-widget.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/treadwheel@{{ $version }}/dist/treadwheel-widget.min.js"></script>
 ```
 
 ## Using the widget

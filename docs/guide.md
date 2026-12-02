@@ -1,7 +1,3 @@
-<script setup>
-import pkg from '../package.json';
-</script>
-
 # Quickstart
 
 This guide explains how to seal plaintext using the CLI and integrate a widget
@@ -94,7 +90,7 @@ import 'treadwheel/widget';
 Alternatively, use a script tag to load it from a CDN:
 
 ```html-vue
-<script type="module" src="https://cdn.jsdelivr.net/npm/treadwheel@{{pkg.version}}/dist/treadwheel-widget.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/treadwheel@{{ $version }}/dist/treadwheel-widget.min.js"></script>
 ```
 
 ### Using the widget
