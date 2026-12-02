@@ -25,5 +25,6 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
-  "include": ["**/*", "docs/.vitepress/**/*"]
+  "include": ["**/*", "docs/.vitepress/**/*"],
+  "exclude": ["dist"]
 }
