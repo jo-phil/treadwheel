@@ -44,6 +44,20 @@ describe('CLI', () => {
     expect(unsealResult.stdout.trim()).toBe(fixture.plaintext);
   });
 
+  it('unseals what it sealed with a random base', async () => {
+    const sealResult = await runCLI(['seal', '--random-base', v2.plaintext]);
+
+    expect(sealResult.stderr).toBe('');
+    expect(sealResult.exitCode).toBe(0);
+    expect(sealResult.stdout.trim()).toMatch(/^[a-zA-Z0-9_-]+$/);
+    expect(sealResult.stdout.trim().length).toBe(v2.envelope.length + 340);
+
+    const unsealResult = await runCLI(['unseal'], sealResult.stdout);
+    expect(unsealResult.stderr).toBe('');
+    expect(unsealResult.exitCode).toBe(0);
+    expect(unsealResult.stdout.trim()).toBe(v2.plaintext);
+  });
+
   it('displays help', async () => {
     const result = await runCLI(['--help']);
     expect(result.stderr).toBe('');
@@ -107,6 +121,16 @@ describe('CLI', () => {
       expect(result.exitCode).toBe(2);
     },
   );
+
+  it('rejects random base option with argument', async () => {
+    const result = await runCLI([
+      'seal',
+      '--random-base=true',
+      fixture.plaintext,
+    ]);
+    expect(result.stderr).toContain('random-base');
+    expect(result.exitCode).toBe(2);
+  });
 
   it('rejects additional positional arguments', async () => {
     const result = await runCLI(['seal', 'plaintext', 'extra'], '');

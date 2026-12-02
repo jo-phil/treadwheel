@@ -12,6 +12,13 @@ describe('browser', () => {
     expect(plaintext).toBe(fixture.plaintext);
   });
 
+  it('unseals what it sealed with a random base', async () => {
+    const envelope = await seal(v2.plaintext, { time: 10, randomBase: true });
+    expect(envelope.length).toBe(v2.envelope.length + 340);
+    const plaintext = await unseal(envelope);
+    expect(plaintext).toBe(v2.plaintext);
+  });
+
   it.for([v1, v2])('unseals v$v envelope', async (fixture) => {
     const plaintext = await unseal(fixture.envelope);
     expect(plaintext).toBe(fixture.plaintext);

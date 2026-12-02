@@ -7,9 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `randomBase` option to the `seal` function and `--random-base` option to the
+  `seal` CLI command to use a random base for the time-lock puzzle again.
+
 ### Changed
 
-- **Breaking:** Time-lock puzzle construction now uses a base of 2, reducing
+- **Breaking:** Time-lock puzzles now use a base of 2 by default, reducing
   envelope size and ensuring the GCD of the base and modulus is 1. New envelopes
   cannot be unsealed in v1, though v1 envelopes remain compatible with v2.
 

@@ -15,7 +15,8 @@ Commands:
 Options for seal:
   -t, --time <squarings>       Number of sequential squarings required to solve
                                the puzzle (default: ${SEAL_DEFAULTS.time})
-  -m, --modulus-length <bits>  Desired bit-length of the modulus (default: ${SEAL_DEFAULTS.modulusLength}) 
+  -m, --modulus-length <bits>  Desired bit-length of the modulus (default: ${SEAL_DEFAULTS.modulusLength})
+  --random-base                Use a random base instead of 2 (default: ${SEAL_DEFAULTS.randomBase})
 
 Global options:
   -h, --help      Display this help message
@@ -35,6 +36,10 @@ const PARSE_ARGS_CONFIG = {
       short: 'm',
       default: `${SEAL_DEFAULTS.modulusLength}`,
     },
+    'random-base': {
+      type: 'boolean',
+      default: SEAL_DEFAULTS.randomBase,
+    },
     help: {
       type: 'boolean',
       short: 'h',
@@ -52,7 +57,7 @@ async function readStdin(): Promise<string | undefined> {
 
 async function runSeal(
   plaintext: string | undefined,
-  options: { time?: string; 'modulus-length'?: string },
+  options: { time?: string; 'modulus-length'?: string; 'random-base': boolean },
 ): Promise<void> {
   const time = Number(options.time);
   if (!Number.isSafeInteger(time) || time < 0 || options.time?.trim() === '') {
@@ -83,7 +88,11 @@ async function runSeal(
     return;
   }
 
-  const envelope = await seal(plaintext, { time, modulusLength });
+  const envelope = await seal(plaintext, {
+    time,
+    modulusLength,
+    randomBase: options['random-base'],
+  });
   process.stdout.write(`${envelope}\n`);
 }
 
@@ -105,6 +114,7 @@ async function main(): Promise<void> {
   let values: {
     time: string;
     'modulus-length': string;
+    'random-base': boolean;
     help?: boolean;
     version?: boolean;
   };

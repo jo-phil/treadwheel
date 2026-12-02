@@ -35,6 +35,13 @@ export interface SealOptions {
    * @default 2048
    */
   modulusLength?: number;
+
+  /**
+   * Whether to use a random base instead of base 2 for the time-lock puzzle.
+   * @default false
+   * @since 2.0.0
+   */
+  randomBase?: boolean;
 }
 
 export interface PuzzleParams extends Required<SealOptions> {}

@@ -15,10 +15,11 @@ treadwheel seal <plaintext>
 
 ### Options
 
-| Option                    | Description                                                                                 |
-|---------------------------|---------------------------------------------------------------------------------------------|
-| `--time <squarings>`      | The number of sequential squarings required to solve the time-lock puzzle (default: 250000) |
-| `--modulus-length <bits>` | The desired bit-length of the puzzle's modulus (default: 2048)                              |
+| Option                    | Description                                                                                                     |
+|---------------------------|-----------------------------------------------------------------------------------------------------------------|
+| `--time <squarings>`      | The number of sequential squarings required to solve the time-lock puzzle (default: 250000)                     |
+| `--modulus-length <bits>` | The desired bit-length of the puzzle's modulus (default: 2048)                                                  |
+| `--random-base`           | Use a random base instead of base 2 for the time-lock puzzle (default: false) <Badge type="tip" text="v2.0.0"/> |
 
 ## `treadwheel unseal`
 
