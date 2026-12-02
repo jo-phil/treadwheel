@@ -78,7 +78,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - 2026-10-29
 
-*Initial release.*
+_Initial release._
 
 [Unreleased]: https://github.com/jo-phil/treadwheel/compare/1.1.0...HEAD
 [1.1.0]: https://github.com/jo-phil/treadwheel/releases/tag/1.1.0

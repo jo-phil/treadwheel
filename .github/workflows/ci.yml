@@ -64,7 +64,7 @@ jobs:
         run: |
           LOCK_VERSION=$(grep -oP "(?:^|\s|[\"'])playwright@\K[^:\"'\s]+" pnpm-lock.yaml | head -n1)
           CONTAINER_VERSION=$(grep -oP '"driverVersion":\s*"\K[^"]+' /ms-playwright/.docker-info)
-          
+
           if [ -z "$LOCK_VERSION" ] || [ -z "$CONTAINER_VERSION" ]; then
             echo "::error::Failed to parse versions (lockfile: '${LOCK_VERSION}', container: '${CONTAINER_VERSION}')"
             exit 1
