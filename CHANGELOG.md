@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-02
+
 ### Added
 
 - `randomBase` option to the `seal` function and `--random-base` option to the
@@ -80,7 +82,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 _Initial release._
 
-[Unreleased]: https://github.com/jo-phil/treadwheel/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/jo-phil/treadwheel/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/jo-phil/treadwheel/releases/tag/2.0.0
 [1.1.0]: https://github.com/jo-phil/treadwheel/releases/tag/1.1.0
 [1.0.6]: https://github.com/jo-phil/treadwheel/releases/tag/1.0.6
 [1.0.5]: https://github.com/jo-phil/treadwheel/releases/tag/1.0.5
